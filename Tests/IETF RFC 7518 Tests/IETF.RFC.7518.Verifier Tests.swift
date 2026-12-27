@@ -111,3 +111,55 @@ import Testing
         #expect(try IETF.RFC.`7518`.Signer(.hs256, key: signing).algorithm == .hs256)
     }
 }
+
+extension `IETF.RFC.7518.Verifier Tests` {
+
+    static let listed: [String: String] = {
+        let other = "the key names PS256 and the header PS384; the alg of a key binds it (RFC 7517 section 4.4)"
+        let same = "the input is byte for byte the one of case 357, which the same file calls valid"
+        let alphabet = "a character outside Base64URL is refused (RFC 7515 section 5.2)"
+        let mixed = "RFC 7517 allows a set with keys of several types; the kid chooses one and its alg binds it"
+        let twice = "RFC 7517 section 4.5 only says kid values SHOULD differ; the first key of that kid is taken"
+        let roca = "no key is tested for the ROCA weakness; RFC 7517 and 7518 ask no such test"
+        return [
+            "json_web_signature_test.json 346": other,
+            "json_web_signature_test.json 350": other,
+            "json_web_signature_test.json 367": same,
+            "json_web_signature_test.json 370": same,
+            "json_web_signature_test.json 372": alphabet,
+            "json_web_signature_test.json 373": alphabet,
+            "json_web_key_test.json 1": mixed,
+            "json_web_key_test.json 4": twice,
+            "json_web_key_test.json 7": roca,
+            "json_web_crypto_test.json 46": roca,
+            "json_web_crypto_test.json 47": mixed,
+        ]
+    }()
+
+    static func accepts(_ test: Wycheproof.Test) -> Bool {
+        do {
+            let jws = try IETF.RFC.`7515`.JWS(test.jws)
+            let bytes = test.key.utf8.map(Byte.init(bitPattern:))
+            let key: IETF.RFC.`7517`.Key
+            if test.key.hasPrefix(#"{"keys":"#) {
+                guard let identifier = jws.header.identifier,
+                    let found = try IETF.RFC.`7517`.Key.Set(bytes).key(identifier: identifier)
+                else { return false }
+                key = found
+            } else {
+                key = try IETF.RFC.`7517`.Key(bytes)
+            }
+            let algorithm = IETF.RFC.`7518`.Algorithm(rawValue: key.algorithm ?? jws.header.algorithm)
+            return jws.isValid(by: try IETF.RFC.`7518`.Verifier(algorithm, key: key))
+        } catch {
+            return false
+        }
+    }
+
+    @Test(arguments: Wycheproof.signature + Wycheproof.keys + Wycheproof.crypto)
+    func `Wycheproof JOSE vectors`(_ test: Wycheproof.Test) {
+        let expected = test.result == .valid
+        let isListed = Self.listed["\(test.file.rawValue) \(test.id)"] != nil
+        #expect(Self.accepts(test) == (isListed ? !expected : expected))
+    }
+}

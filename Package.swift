@@ -56,7 +56,8 @@ let package = Package(
             name: "IETF RFC 7518 Tests",
             dependencies: [
                 .target(name: "IETF RFC 7518")
-            ]
+            ],
+            exclude: ["Fixtures"]
         ),
         .testTarget(
             name: "IETF RFC 7518 IETF RFC 8037 Tests",
