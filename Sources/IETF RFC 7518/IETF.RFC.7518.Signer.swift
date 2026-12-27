@@ -48,9 +48,6 @@ extension IETF.RFC.`7518`.Signer {
             try self.init(algorithm) { input in
                 scheme.sign(input.map(\.bitPattern), key: key)?.map(Byte.init(bitPattern:))
             }
-
-        case .encryption:
-            throw .unsupported(algorithm)
         }
     }
 

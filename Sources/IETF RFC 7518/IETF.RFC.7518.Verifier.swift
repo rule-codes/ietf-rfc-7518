@@ -49,9 +49,6 @@ extension IETF.RFC.`7518`.Verifier {
             try self.init(algorithm) { signature, input in
                 scheme.verify(signature.map(\.bitPattern), for: input.map(\.bitPattern), key: key)
             }
-
-        case .encryption:
-            throw .unsupported(algorithm)
         }
     }
 

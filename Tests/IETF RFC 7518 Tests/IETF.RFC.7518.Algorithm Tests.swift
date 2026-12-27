@@ -18,4 +18,17 @@ import Testing
             try IETF.RFC.`7518`.Verifier(.es512, key: Examples.key(Examples.curve))
         }
     }
+
+    @Test
+    func `an RSA or EC algorithm takes no secret`() throws {
+        let secret = Array(repeating: Byte(bitPattern: 1), count: 64)
+        for algorithm in [IETF.RFC.`7518`.Algorithm.rs256, .ps512, .es256] {
+            #expect(throws: IETF.RFC.`7518`.Error.unsupported(algorithm)) {
+                try IETF.RFC.`7518`.Signer(algorithm, secret: secret)
+            }
+            #expect(throws: IETF.RFC.`7518`.Error.unsupported(algorithm)) {
+                try IETF.RFC.`7518`.Verifier(algorithm, secret: secret)
+            }
+        }
+    }
 }

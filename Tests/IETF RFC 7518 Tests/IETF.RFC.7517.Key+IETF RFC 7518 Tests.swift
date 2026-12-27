@@ -70,4 +70,29 @@ import Testing
         let key = try Examples.key(Examples.curve)
         #expect(try NIST.FIPS.`186`.ECDSA.P256.PrivateKey(key).publicKey == NIST.FIPS.`186`.ECDSA.P256.PublicKey(key))
     }
+
+    @Test
+    func `a key of another type is refused, even where its parameters fit`() throws {
+        let rsa = try Examples.key(Examples.rsa.replacing(#""kty":"RSA""#, with: #""kty":"EC""#))
+        #expect(throws: IETF.RFC.`7518`.Error.invalid("kty", reason: "is 'EC', not 'RSA'")) { try IETF.RFC.`8017`.Key(rsa) }
+        #expect(throws: IETF.RFC.`7518`.Error.invalid("kty", reason: "is 'EC', not 'RSA'")) {
+            try IETF.RFC.`8017`.PrivateKey(rsa)
+        }
+        let curve = try Examples.key(Examples.curve.replacing(#""kty":"EC""#, with: #""kty":"OKP""#))
+        #expect(throws: IETF.RFC.`7518`.Error.invalid("kty", reason: "is 'OKP', not 'EC'")) {
+            try NIST.FIPS.`186`.ECDSA.P256.PublicKey(curve)
+        }
+        let named = try Examples.key(Examples.curve.replacing("P-256", with: "P-384"))
+        #expect(throws: IETF.RFC.`7518`.Error.invalid("crv", reason: "is 'P-384', not 'P-256'")) {
+            try NIST.FIPS.`186`.ECDSA.P256.PublicKey(named)
+        }
+    }
+
+    @Test
+    func `an RSA exponent with a leading zero octet is refused, though its number fits`() throws {
+        let key = try Examples.key(Examples.modulus.replacing(#""e":"AQAB""#, with: #""e":"AAEAAQ""#))
+        #expect(throws: IETF.RFC.`7518`.Error.invalid("e", reason: "begins with a zero octet")) {
+            try IETF.RFC.`8017`.Key(key)
+        }
+    }
 }

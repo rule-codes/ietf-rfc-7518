@@ -54,4 +54,17 @@ import Testing
         let failing = try IETF.RFC.`7518`.Signer(.es256) { _ in nil }
         #expect(throws: IETF.RFC.`7518`.Error.unsigned) { try failing.signature(for: [Byte(bitPattern: 1)]) }
     }
+
+    @Test
+    func `a key for another algorithm, use or operation signs nothing`() throws {
+        let secret = Examples.secret.dropLast()
+        for (member, refusal) in [
+            (#""alg":"HS512""#, IETF.RFC.`7518`.Error.invalid("alg", reason: "is 'HS512', not 'HS256'")),
+            (#""use":"enc""#, .invalid("use", reason: "is 'enc', not 'sig'")),
+            (#""key_ops":["verify"]"#, .invalid("key_ops", reason: "does not hold 'sign'")),
+        ] {
+            let key = try Examples.key("\(secret),\(member)}")
+            #expect(throws: refusal) { try IETF.RFC.`7518`.Signer(.hs256, key: key) }
+        }
+    }
 }

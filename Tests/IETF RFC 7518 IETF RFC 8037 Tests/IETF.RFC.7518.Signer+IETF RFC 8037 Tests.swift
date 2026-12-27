@@ -63,4 +63,18 @@ import Testing
             try IETF.RFC.`7518`.Verifier(.hs256, key: Self.key(Self.point))
         }
     }
+
+    @Test
+    func `an Ed25519 key signs and checks only where its use and operations allow it`() throws {
+        let signing = try Self.key(Self.secret.dropLast() + #","key_ops":["sign"]}"#)
+        #expect(try IETF.RFC.`7518`.Signer(octetKeyPair: signing).algorithm == .edDSA)
+        #expect(throws: IETF.RFC.`7518`.Error.invalid("key_ops", reason: "does not hold 'verify'")) {
+            try IETF.RFC.`7518`.Verifier(octetKeyPair: signing)
+        }
+        let checking = try Self.key(Self.secret.dropLast() + #","key_ops":["verify"]}"#)
+        #expect(try IETF.RFC.`7518`.Verifier(octetKeyPair: checking).algorithm == .edDSA)
+        #expect(throws: IETF.RFC.`7518`.Error.invalid("key_ops", reason: "does not hold 'sign'")) {
+            try IETF.RFC.`7518`.Signer(octetKeyPair: checking)
+        }
+    }
 }
