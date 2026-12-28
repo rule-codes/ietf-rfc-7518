@@ -1,4 +1,5 @@
 public import Byte
+import CPU
 public import IETF_RFC
 import IETF_RFC_2104
 public import IETF_RFC_7517
@@ -30,7 +31,8 @@ extension IETF.RFC.`7518`.Verifier {
         let hmac = try algorithm.hmac(secret: secret)
         let secret = secret.map(\.bitPattern)
         try self.init(algorithm) { signature, input in
-            signature.count == hmac.hash.outputLength
+            CPU.Secret.mark(secret.span.bytes)
+            return signature.count == hmac.hash.outputLength
                 && hmac.verify(signature.map(\.bitPattern), for: input.map(\.bitPattern), key: secret)
         }
     }

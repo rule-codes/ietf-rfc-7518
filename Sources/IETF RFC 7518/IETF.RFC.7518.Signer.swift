@@ -1,4 +1,5 @@
 public import Byte
+import CPU
 public import IETF_RFC
 import IETF_RFC_2104
 public import IETF_RFC_7517
@@ -30,7 +31,10 @@ extension IETF.RFC.`7518`.Signer {
         let hmac = try algorithm.hmac(secret: secret)
         let secret = secret.map(\.bitPattern)
         try self.init(algorithm) { input in
-            hmac.code(for: input.map(\.bitPattern), key: secret).map(Byte.init(bitPattern:))
+            CPU.Secret.mark(secret.span.bytes)
+            let code = hmac.code(for: input.map(\.bitPattern), key: secret)
+            CPU.Secret.release(code.span.bytes)
+            return code.map(Byte.init(bitPattern:))
         }
     }
 

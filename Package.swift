@@ -16,6 +16,7 @@ let package = Package(
         .library(name: "IETF RFC 7518 IETF RFC 8037", targets: ["IETF RFC 7518 IETF RFC 8037"]),
     ],
     dependencies: [
+        .package(url: "https://github.com/rule-codes/cpu", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-2104", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-4648", branch: "main"),
@@ -31,6 +32,7 @@ let package = Package(
         .target(
             name: "IETF RFC 7518",
             dependencies: [
+                .product(name: "CPU", package: "cpu"),
                 .product(name: "IETF RFC", package: "ietf-rfc"),
                 .product(name: "IETF RFC 2104", package: "ietf-rfc-2104"),
                 .product(name: "IETF RFC 4648", package: "ietf-rfc-4648"),
