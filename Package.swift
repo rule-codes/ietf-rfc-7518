@@ -65,7 +65,8 @@ let package = Package(
             name: "IETF RFC 7518 IETF RFC 8037 Tests",
             dependencies: [
                 .target(name: "IETF RFC 7518 IETF RFC 8037")
-            ]
+            ],
+            exclude: ["Fixtures"]
         ),
     ],
     swiftLanguageModes: [.v6]
