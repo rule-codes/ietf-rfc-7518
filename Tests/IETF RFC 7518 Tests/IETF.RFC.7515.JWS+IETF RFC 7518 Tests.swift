@@ -3,7 +3,13 @@ import Testing
 
 @Suite struct `IETF.RFC.7515.JWS+IETF RFC 7518 Tests` {
 
-    static let notRun: [(file: String, reason: String)] = [
+    static let differing: [(file: String, reason: String)] = [
+        ("jws/4_3.ecdsa_signature.json", "P-521 is not implemented, so ES512 is refused"),
+        ("jws/4_6.protecting_specific_header_fields.json", "no package reads or writes the JSON serialization of a JWS; the signature is valid through the compact parts"),
+        ("jws/4_7.protecting_content_only.json", "no package reads or writes the JSON serialization of a JWS; the signature is valid over the signing input"),
+        ("jws/4_8.multiple_signatures.json, RS256", "no package reads or writes the JSON serialization of a JWS; the signature is valid through the compact parts"),
+        ("jws/4_8.multiple_signatures.json, ES512", "no package reads or writes the JSON serialization of a JWS; P-521 is not implemented"),
+        ("jws/4_8.multiple_signatures.json, HS256", "no package reads or writes the JSON serialization of a JWS; the signature is valid through the compact parts"),
         ("jwe/5_1.key_encryption_using_rsa_v15_and_aes-hmac-sha2.json", "no package encrypts or decrypts a JWE"),
         ("jwe/5_2.key_encryption_using_rsa-oaep_with_aes-gcm.json", "no package encrypts or decrypts a JWE"),
         ("jwe/5_3.key_wrap_using_pbes2-aes-keywrap_with-aes-cbc-hmac-sha2.json", "no package encrypts or decrypts a JWE"),
