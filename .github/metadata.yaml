@@ -1,2 +1,0 @@
-description: Use this package when you sign or check a JSON Web Signature with one of the algorithms of RFC 7518 (HS256 to PS512, ES256, ES384) or with EdDSA of RFC 8037, or need the key that a JSON Web Key holds.
-class: standard
