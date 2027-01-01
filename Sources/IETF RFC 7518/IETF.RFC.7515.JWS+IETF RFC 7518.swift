@@ -11,7 +11,7 @@ extension IETF.RFC.`7515`.JWS {
 
     public func isValid(by verifier: IETF.RFC.`7518`.Verifier) -> Bool {
         isValid { header, input, signature in
-            IETF.RFC.`7518`.Algorithm(rawValue: header.algorithm) == verifier.algorithm && verifier.isValid(signature, for: input)
+            verifier.accepts(IETF.RFC.`7518`.Algorithm(rawValue: header.algorithm)) && verifier.isValid(signature, for: input)
         }
     }
 }

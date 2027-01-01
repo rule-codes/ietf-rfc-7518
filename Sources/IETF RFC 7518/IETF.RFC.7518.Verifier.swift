@@ -12,6 +12,8 @@ extension IETF.RFC.`7518` {
 
         public let algorithm: Algorithm
 
+        package var alternative: Algorithm?
+
         let function: @Sendable (_ signature: [Byte], _ input: [Byte]) -> Bool
 
         public init(
@@ -99,6 +101,10 @@ extension IETF.RFC.`7518`.Verifier {
         default:
             throw .unsupported(algorithm)
         }
+    }
+
+    public func accepts(_ algorithm: IETF.RFC.`7518`.Algorithm) -> Bool {
+        algorithm == self.algorithm || algorithm == alternative
     }
 
     public func isValid(_ signature: [Byte], for input: [Byte]) -> Bool {

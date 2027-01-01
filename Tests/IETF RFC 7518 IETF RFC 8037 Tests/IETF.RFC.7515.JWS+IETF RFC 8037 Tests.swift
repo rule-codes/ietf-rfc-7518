@@ -9,6 +9,6 @@ import Testing
         let jws = try IETF.RFC.`7515`.JWS(try #require(document["output"]?["compact"]?.string))
         let key = try IETF.RFC.`7517`.Key(json: try #require(document["input"]?["key"]?.object))
         #expect(jws.isValid(by: try .init(octetKeyPair: key)))
-        #expect(try jws.signed(by: .init(octetKeyPair: key)).signature == jws.signature)
+        #expect(try jws.signed(by: .init(octetKeyPair: key, algorithm: .edDSA)).signature == jws.signature)
     }
 }
