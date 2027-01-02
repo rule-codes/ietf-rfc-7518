@@ -13,7 +13,7 @@ import Testing
         + "hgyY0il_MGCjP0JzlnLWG1PPOt7-09PGcvMg3AIbQR6dWbhijcNR4ki4iylGjg5BhVsPt9g7sVvpAr_MuM0KAg"
 
     static func key(_ text: String) throws -> IETF.RFC.`7517`.Key {
-        try IETF.RFC.`7517`.Key(text.utf8.map(Byte.init(bitPattern:)))
+        try IETF.RFC.`7517`.Key([Byte](utf8: text))
     }
 
     @Test
@@ -26,7 +26,7 @@ import Testing
     func `signing gives the token of appendix A.4`() throws {
         let jws = IETF.RFC.`7515`.JWS(
             header: try .init(algorithm: IETF.RFC.`7518`.Algorithm.edDSA.description),
-            payload: "Example of Ed25519 signing".utf8.map(Byte.init(bitPattern:))
+            payload: [Byte](utf8: "Example of Ed25519 signing")
         )
         #expect(try jws.signed(by: .init(octetKeyPair: Self.key(Self.secret), algorithm: .edDSA)).description == Self.token)
     }

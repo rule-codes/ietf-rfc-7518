@@ -17,7 +17,7 @@ import Testing
 
     @Test
     func `the secret of an oct key is its k`() throws {
-        #expect(try Examples.key(#"{"kty":"oct","k":"AQID"}"#).secret() == [1, 2, 3].map(Byte.init(bitPattern:)))
+        #expect(try Examples.key(#"{"kty":"oct","k":"AQID"}"#).secret() == [Byte](bitPatterns: [1, 2, 3]))
         for text in [#"{"kty":"oct","k":""}"#, #"{"kty":"oct","k":"AQI="}"#, #"{"kty":"oct","k":1}"#, #"{"kty":"oct"}"#] {
             let key = try Examples.key(text)
             #expect(Self.refused("k") { () throws(IETF.RFC.`7518`.Error) in try key.secret() })

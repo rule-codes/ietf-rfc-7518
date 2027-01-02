@@ -5,7 +5,7 @@ import Testing
 
     @Test
     func `the Ed25519 signature of the JOSE cookbook is made again and is valid`() throws {
-        let document = try IETF.RFC.`8259`.Decode.parse(Cookbook.ed25519.utf8.map(Byte.init(bitPattern:)))
+        let document = try IETF.RFC.`8259`.Decode.parse([Byte](bitPatterns: Cookbook.ed25519.utf8))
         let jws = try IETF.RFC.`7515`.JWS(try #require(document["output"]?["compact"]?.string))
         let key = try IETF.RFC.`7517`.Key(json: try #require(document["input"]?["key"]?.object))
         #expect(jws.isValid(by: try .init(octetKeyPair: key)))

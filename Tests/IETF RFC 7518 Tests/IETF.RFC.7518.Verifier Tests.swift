@@ -139,7 +139,7 @@ extension `IETF.RFC.7518.Verifier Tests` {
     static func accepts(_ test: Wycheproof.Test) -> Bool {
         do {
             let jws = try IETF.RFC.`7515`.JWS(test.jws)
-            let bytes = test.key.utf8.map(Byte.init(bitPattern:))
+            let bytes = [Byte](bitPatterns: test.key.utf8)
             let key: IETF.RFC.`7517`.Key
             if test.key.hasPrefix(#"{"keys":"#) {
                 guard let identifier = jws.header.identifier,

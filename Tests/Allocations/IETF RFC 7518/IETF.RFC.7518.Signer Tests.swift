@@ -24,7 +24,7 @@
                 + #"1VZnOZ68m6_pbLBSp3nssTdlqvd0tIiTHU","qi":"IYd7DHOhrWvxkwPQsRM2tOgrjbcrfvtQJipd-DlcxyVuuM9sQLdgjVk2oy"#
                 + #"26F0EmpScGLq2MowX7fhd_QJQ3ydy5cY7YIBi87w93IKLEdfnbJtoOPLUW0ITrJReOgo1cq9SbsxYawBgfp_gh6A5603k2-ZQwVK"#
                 + #"0JKSHuLFkuQ3U"}"#
-            let key = try IETF.RFC.`8017`.PrivateKey(IETF.RFC.`7517`.Key(text.utf8.map(Byte.init(bitPattern:))))
+            let key = try IETF.RFC.`8017`.PrivateKey(IETF.RFC.`7517`.Key([Byte](utf8: text)))
             Self.record("IETF.RFC.`7518`.Signer.init(_: IETF.RFC.`7518`.Algorithm, key: IETF.RFC.`8017`.PrivateKey)", expected: 1) {
                 do { Benchmark.consume(try IETF.RFC.`7518`.Signer(.rs256, key: key)) } catch {}
             }

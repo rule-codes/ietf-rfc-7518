@@ -116,7 +116,7 @@ enum Examples {
     ]
 
     static func key(_ text: String) throws -> IETF.RFC.`7517`.Key {
-        try IETF.RFC.`7517`.Key(text.utf8.map(Byte.init(bitPattern:)))
+        try IETF.RFC.`7517`.Key([Byte](utf8: text))
     }
 
     static func key(for algorithm: IETF.RFC.`7518`.Algorithm) throws -> IETF.RFC.`7517`.Key {
