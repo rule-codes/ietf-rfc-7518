@@ -2,11 +2,13 @@
 
 An independent implementation of IETF RFC 7518. Not affiliated with, endorsed by or certified by the IETF.
 
-RFC 7518: the algorithms of JSON Web Signature and Encryption.
+Use this package when you sign or check a JSON Web Signature with one of the algorithms of RFC 7518 (HS256 to PS512, ES256, ES384) or with EdDSA of RFC 8037, or need the key that a JSON Web Key holds.
 
 Class: standard.
 
 Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €2,000 a year.
+
+Besides its own tests, this package is covered by the public test data of Wycheproof.
 
 ## Install
 
@@ -48,3 +50,11 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 - `IETF.RFC.7518.Error` (enum)
 - `IETF.RFC.7518.Signer` (struct)
 - `IETF.RFC.7518.Verifier` (struct)
+
+## Later documents
+
+- Follows RFC 9864: Sections 2.2 and 4.1: Ed25519 tokens are signed as Ed25519; the deprecated EdDSA (section 4.1.2) is still verified.
+
+## Notice
+
+The notices of third-party material are in [NOTICE.md](NOTICE.md).
